@@ -1,0 +1,68 @@
+Assig2 :
+Hassan Hisham Hassan 
+24102349 
+
+
+1.The first code creates a new process (child process) from the main parent process using the fork() function.
+
+#include <stdio.h> 
+#include <unistd.h> 
+int main() { 
+pid_t pid = fork(); // duplicates the current process to create a child process
+if (pid == 0) { 
+printf("This is the child process. PID: %d\n", getpid()); // if pid equals 0 then we are in the child process
+} else if (pid > 0) { 
+printf("This is the parent process. PID: %d\n", getpid()); // if pid is greater than 0 then we are in the parent process (it holds the child's PID)
+} else { 
+printf("Fork failed!\n"); // negative value means something went wrong
+} 
+return 0; 
+} 
+To compile and run:
+gcc process_creation.c -o process_creation 
+./process_creation 
+
+
+The second code splits a simple hello world program across two files and links them together.
+
+File 1: "file1.c": 
+
+#include <stdio.h> // needed for printf
+void hello() { 
+printf("Hello from file1!\n"); // prints the message and \n makes a new line
+} 
+File 2: "file2.c": 
+void hello(); // function prototype so main knows hello() exists in another file
+
+int main() { 
+hello(); // calls the function from file1.c
+return 0; 
+} 
+
+To compile both files together and run:
+gcc file1.c file2.c -o output_program
+./output_program 
+
+
+The third code sample:
+
+#include <stdio.h> 
+
+int main() { 
+printf("This is a simple program.\n"); 
+return 0; 
+} 
+
+Compile the program: 
+gcc simple_program.c -o simple_program 
+
+Use ldd to list the dynamic libraries: 
+ldd simple_program // prints out the shared libraries that the executable needs to run
+
+
+2.
+- Explain what is the job of the Linker. 
+The linker takes multiple compiled object files and merges them into a single executable file. It also connects function calls between different files (like linking hello() in file2 to its actual code in file1).
+
+- Explain what is the job of the Loader.
+The loader is part of the OS that loads the final executable program and its required shared libraries from the disk into the RAM so the CPU can execute it.
